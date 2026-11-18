@@ -1089,15 +1089,13 @@
     /* Section 2 Header Typography matching Wabi and Section 1 */
     #sec-multiplayer .sec-header {
       max-width: 820px;
-      margin: 0 auto clamp(36px, 5vh, 52px);
-      margin-bottom: clamp(26px, 9vh, 110px);
+      margin: 0 auto clamp(28px, 4vh, 44px);
       text-align: center;
     }
 
     #sec-multiplayer .sec-title {
       font-family: var(--face-serif);
       font-weight: 450;
-      /* Fluid scaling so it never breaks into extra lines on mobile, looking identical to desktop */
       font-size: clamp(19px, 5.8vw, 55.55px);
       line-height: 1.1;
       letter-spacing: -.02em;
@@ -1109,6 +1107,152 @@
     #sec-multiplayer .sec-title .title-line {
       display: block;
       white-space: nowrap;
+    }
+
+    /* ── Three-Phone Language Grid (sec-multiplayer) ──────────────── */
+    .lang-phone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 3vw, 36px);
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(8px, 2vw, 16px) clamp(16px, 3vw, 32px);
+      box-sizing: border-box;
+    }
+
+    .lang-phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-phone-label {
+      font-family: var(--face);
+      font-size: clamp(10px, 1.6vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(21, 122, 118, 0.08);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .lang-phone-frame {
+      width: 100%;
+      max-width: 300px;
+      height: clamp(440px, 55vw, 560px);
+      border-radius: clamp(28px, 4vw, 40px);
+      padding: 8px;
+      background: linear-gradient(140deg,
+          rgba(255, 255, 255, 0.78) 0%,
+          rgba(255, 255, 255, 0.28) 42%,
+          rgba(255, 255, 255, 0.52) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 28px 70px -14px rgba(21, 122, 118, 0.18),
+        0 12px 28px -6px rgba(0, 0, 0, 0.08),
+        inset 0 2px 5px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.06),
+        inset 2px 0 4px rgba(255, 255, 255, 0.8),
+        inset -2px 0 4px rgba(255, 255, 255, 0.6);
+      position: relative;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+
+    .lang-phone-frame::after {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg,
+          rgba(255, 255, 255, 1) 0%,
+          rgba(255, 255, 255, 0.45) 20%,
+          rgba(255, 255, 255, 0.05) 45%,
+          rgba(255, 255, 255, 0) 70%,
+          rgba(255, 255, 255, 0.75) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .lang-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(22px, 3.5vw, 34px);
+      background: #EFEAE2;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.04),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .lang-phone-caption {
+      font-family: var(--face);
+      font-size: clamp(11px, 1.6vw, 14px);
+      font-weight: 550;
+      color: var(--grey-500);
+      text-align: center;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      max-width: 220px;
+    }
+
+    .lang-phone-replay {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999vw;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(25, 25, 25, 0.1);
+      color: var(--ink);
+      font-family: var(--face);
+      font-weight: 600;
+      font-size: clamp(10px, 1.5vw, 12px);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s var(--ease-wabi), background 0.2s, border-color 0.2s, color 0.2s;
+      margin-top: 2px;
+    }
+
+    .lang-phone-replay:hover {
+      transform: translateY(-1px);
+      background: #FFFFFF;
+      border-color: rgba(21, 122, 118, 0.3);
+      color: var(--teal);
+    }
+
+    .lang-phone-replay:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 767px) {
+      .lang-phone-grid {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+      }
+      .lang-phone-frame {
+        height: clamp(440px, 110vw, 540px);
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .lang-phone-frame {
+        height: clamp(380px, 44vw, 480px);
+      }
     }
 
     /* Section 3 (Autonomous Commerce - Leave the thinking to Yauwa) Typography */
@@ -3802,184 +3946,159 @@
         <div class="sec-header">
           <h2 class="sec-title">
             <span class="title-line">Bookkeeping that happens</span>
-            <span class="title-line">
-              at the speed of speech
-              <span class="avatar-group" aria-label="Audio, voice, and lightning-fast bookkeeping in Yauwa festive colors">
-                <!-- 1. Speaker / Acoustic Voice Soundwaves (Festive Yauwa Teal #157A76) -->
-                <span class="avatar" tabindex="0" title="Audio Voice Note">
-                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="50" fill="#157A76" />
-                    <circle cx="50" cy="50" r="48" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none" />
-                    <path d="M25 38 H35 L51 24 V76 L35 62 H25 Z" fill="#FAF8F3" stroke="#0D5855" stroke-width="1.5" stroke-linejoin="round" />
-                    <path d="M61 40 Q 67 50 61 60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" />
-                    <path d="M71 32 Q 81 50 71 68" stroke="#EAB308" stroke-width="3.5" stroke-linecap="round" fill="none" />
-                    <path d="M81 24 Q 95 50 81 76" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9" />
-                  </svg>
-                </span>
-
-                <!-- 2. Studio Vocal Broadcast Microphone (Festive Yauwa Terracotta #C0392B) -->
-                <span class="avatar" tabindex="0" title="Speech Recognition">
-                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="50" fill="#C0392B" />
-                    <circle cx="50" cy="50" r="48" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none" />
-                    <rect x="41" y="20" width="18" height="32" rx="9" fill="#FAF8F3" />
-                    <line x1="41" y1="31" x2="59" y2="31" stroke="#C0392B" stroke-width="2" />
-                    <line x1="41" y1="38" x2="59" y2="38" stroke="#C0392B" stroke-width="2" />
-                    <line x1="50" y1="21" x2="50" y2="38" stroke="#C0392B" stroke-width="1.5" />
-                    <path d="M33 36 C 33 58, 67 58, 67 36" stroke="#EAB308" stroke-width="3.5" stroke-linecap="round" fill="none" />
-                    <line x1="50" y1="58" x2="50" y2="72" stroke="#EAB308" stroke-width="3.5" stroke-linecap="round" />
-                    <line x1="36" y1="72" x2="64" y2="72" stroke="#EAB308" stroke-width="4" stroke-linecap="round" />
-                  </svg>
-                </span>
-
-                <!-- 3. Electric Lightning Velocity (Festive Yauwa Gold #EAB308) -->
-                <span class="avatar" tabindex="0" title="Sub-Second Execution">
-                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="50" fill="#EAB308" />
-                    <circle cx="50" cy="50" r="48" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" fill="none" />
-                    <circle cx="50" cy="50" r="32" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="3 3" fill="none" opacity="0.65" />
-                    <path d="M54 18 L34 48 H48 L44 82 L66 44 H50 L56 18 Z" fill="#FAF8F3" stroke="#157A76" stroke-width="2" stroke-linejoin="round" />
-                  </svg>
-                </span>
-              </span>
-            </span>
+            <span class="title-line">at the speed of speech</span>
           </h2>
-          <p class="sec-desc">Record the bread. Count the milk. Get a warning <br> before the water finishes. All with
-            voicenotes.</p>
+          <p class="sec-desc">Record the bread. Count the milk. Get a warning before the water finishes. All with voicenotes.</p>
         </div>
 
-        <!-- Four-Phone Overlapping Mockup Cluster (Blank Placeholders) -->
-        <div class="mockup-container">
-          <!-- Soft Left and Right Edge Blur Overlays -->
-          <div class="mockup-edge-blur mockup-edge-blur--left" aria-hidden="true"></div>
-          <div class="mockup-edge-blur mockup-edge-blur--right" aria-hidden="true"></div>
+        <!-- Three-Phone Language Grid -->
+        <div class="lang-phone-grid">
 
-          <!-- 1. PHONE BACK Placeholder (Spoken Sale) -->
-          <div class="phone phone--back pos-back" aria-hidden="true" role="button" tabindex="0"
-            aria-label="Spoken Sale screen">
-            <div class="phone-screen phone-screen--compact-app">
-              <div class="wa-app-window wa-app-window--compact">
-                <!-- Top Status Bar -->
+          <!-- Column 1: Hausa – Log a sale by voice -->
+          <div class="lang-phone-col">
+            <span class="lang-phone-label">Hausa</span>
+            <div class="lang-phone-frame" aria-hidden="true">
+              <div class="lang-phone-screen">
+                <!-- Status Bar -->
                 <div class="wa-status wa-status--compact" aria-hidden="true">
-                  <span class="wa-status-time">10:42</span>
-                  <div class="wa-status-notch">
-                    <span class="wa-status-sensor"></span>
-                    <span class="wa-status-cam"></span>
-                  </div>
-                  <div class="wa-status-icons">
-                    <span>5G</span>
-                    <span>● 84%</span>
-                  </div>
+                  <span class="wa-status-time">7:48</span>
+                  <div class="wa-status-notch"><span class="wa-status-sensor"></span><span class="wa-status-cam"></span></div>
+                  <div class="wa-status-icons"><span>5G</span><span>84%</span></div>
                 </div>
-
-                <!-- WhatsApp Chat Header -->
+                <!-- Header -->
                 <div class="wa-header wa-header--compact">
                   <div class="wa-header-left">
-                    <span class="wa-back-btn" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                      </svg>
-                    </span>
-                    <div class="wa-header-avatar" aria-hidden="true">
-                      <span>Y</span>
-                    </div>
+                    <span class="wa-back-btn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
+                    <div class="wa-header-avatar" aria-hidden="true"><span>Y</span></div>
                     <div class="wa-header-info">
                       <div class="wa-header-name">
                         <span>Yauwa Kiosk</span>
-                        <span class="wa-verified-tick" title="Verified business">
-                          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                            <circle cx="8" cy="8" r="7.5" fill="#34B7F1"/>
-                            <path d="M4.5 8L7 10.5L11.5 5.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                          </svg>
-                        </span>
+                        <span class="wa-verified-tick" title="Verified business"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#34B7F1"/><path d="M4.5 8L7 10.5L11.5 5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                         <span class="wa-header-lang-pill">Hausa</span>
                       </div>
                       <span class="wa-header-status">online</span>
                     </div>
                   </div>
-
                   <div class="wa-header-actions">
-                    <button type="button" class="wa-compact-replay-btn" id="wa-replay-spoken-sale" aria-label="Replay Spoken Sale conversation" title="Replay">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M1 4v6h6"></path>
-                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-                      </svg>
-                    </button>
+                    <button type="button" class="wa-compact-replay-btn" id="wa-replay-hausa" aria-label="Replay Hausa conversation" title="Replay"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
                   </div>
                 </div>
-
-                <!-- Internal Scrollable Chat Screen -->
-                <div class="wa-chat wa-chat--compact" id="wa-chat-spoken-sale" role="log" aria-live="polite" aria-label="Spoken Sale WhatsApp conversation"></div>
-
-                <!-- Bottom Input Bar -->
+                <!-- Chat -->
+                <div class="wa-chat wa-chat--compact" id="wa-chat-hausa" role="log" aria-live="polite" aria-label="Hausa sales conversation"></div>
+                <!-- Input Bar -->
                 <div class="wa-input-bar wa-input-bar--compact">
                   <div class="wa-field wa-field--compact">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-                      <line x1="9" y1="9" x2="9.01" y2="9"></line>
-                      <line x1="15" y1="9" x2="15.01" y2="9"></line>
-                    </svg>
                     <span class="wa-field-label">Hold to Speak Sale</span>
-                    <div class="wa-field-icons" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
-                      </svg>
-                    </div>
+                    <div class="wa-field-icons" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></div>
                   </div>
-                  <button type="button" class="wa-mic-btn wa-mic-btn--compact" aria-label="Hold to Speak Sale">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
-                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                      <line x1="12" y1="19" x2="12" y2="23"></line>
-                      <line x1="8" y1="23" x2="16" y2="23"></line>
-                    </svg>
-                  </button>
+                  <button type="button" class="wa-mic-btn wa-mic-btn--compact" aria-label="Hold to speak sale"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
                 </div>
-
-                <!-- Phone Home Indicator Bar -->
                 <div class="wa-home-bar wa-home-bar--compact" aria-hidden="true"></div>
               </div>
             </div>
+            <p class="lang-phone-caption">Log a sale by voice</p>
+            <button type="button" class="lang-phone-replay" id="wa-replay-hausa-ext" aria-label="Replay Hausa conversation">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              Replay
+            </button>
           </div>
 
-          <!-- 2. PHONE LEFT Placeholder -->
-          <div class="phone phone--left pos-left" aria-hidden="true" role="button" tabindex="0"
-            aria-label="Blank phone placeholder 2">
-            <div class="phone-screen">
-              <div>
-                <div class="phone-notch"><span class="phone-sensor"></span><span class="phone-camera"></span></div>
-              </div>
-              <div>
-                <div class="phone-home-bar"></div>
+          <!-- Column 2: Pidgin – Get a warning before stock runs out -->
+          <div class="lang-phone-col">
+            <span class="lang-phone-label">Pidgin</span>
+            <div class="lang-phone-frame" aria-hidden="true">
+              <div class="lang-phone-screen">
+                <!-- Status Bar -->
+                <div class="wa-status wa-status--compact" aria-hidden="true">
+                  <span class="wa-status-time">4:12</span>
+                  <div class="wa-status-notch"><span class="wa-status-sensor"></span><span class="wa-status-cam"></span></div>
+                  <div class="wa-status-icons"><span>5G</span><span>72%</span></div>
+                </div>
+                <!-- Header -->
+                <div class="wa-header wa-header--compact">
+                  <div class="wa-header-left">
+                    <span class="wa-back-btn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
+                    <div class="wa-header-avatar" aria-hidden="true"><span>Y</span></div>
+                    <div class="wa-header-info">
+                      <div class="wa-header-name">
+                        <span>Yauwa Kiosk</span>
+                        <span class="wa-verified-tick" title="Verified business"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#34B7F1"/><path d="M4.5 8L7 10.5L11.5 5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="wa-header-lang-pill">Pidgin</span>
+                      </div>
+                      <span class="wa-header-status">online</span>
+                    </div>
+                  </div>
+                  <div class="wa-header-actions">
+                    <button type="button" class="wa-compact-replay-btn" id="wa-replay-pidgin" aria-label="Replay Pidgin conversation" title="Replay"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+                  </div>
+                </div>
+                <!-- Chat -->
+                <div class="wa-chat wa-chat--compact" id="wa-chat-pidgin" role="log" aria-live="polite" aria-label="Pidgin low-stock alert conversation"></div>
+                <!-- Input Bar -->
+                <div class="wa-input-bar wa-input-bar--compact">
+                  <div class="wa-field wa-field--compact">
+                    <span class="wa-field-label">Hold to Speak Sale</span>
+                    <div class="wa-field-icons" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></div>
+                  </div>
+                  <button type="button" class="wa-mic-btn wa-mic-btn--compact" aria-label="Hold to speak sale"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+                </div>
+                <div class="wa-home-bar wa-home-bar--compact" aria-hidden="true"></div>
               </div>
             </div>
+            <p class="lang-phone-caption">Get a warning before stock runs out</p>
+            <button type="button" class="lang-phone-replay" id="wa-replay-pidgin-ext" aria-label="Replay Pidgin conversation">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              Replay
+            </button>
           </div>
 
-          <!-- 3. PHONE RIGHT Placeholder -->
-          <div class="phone phone--right pos-right" aria-hidden="true" role="button" tabindex="0"
-            aria-label="Blank phone placeholder 3">
-            <div class="phone-screen">
-              <div>
-                <div class="phone-notch"><span class="phone-sensor"></span><span class="phone-camera"></span></div>
-              </div>
-              <div>
-                <div class="phone-home-bar"></div>
+          <!-- Column 3: Yoruba – Close the day with a balanced book -->
+          <div class="lang-phone-col">
+            <span class="lang-phone-label">Yoruba</span>
+            <div class="lang-phone-frame" aria-hidden="true">
+              <div class="lang-phone-screen">
+                <!-- Status Bar -->
+                <div class="wa-status wa-status--compact" aria-hidden="true">
+                  <span class="wa-status-time">8:02</span>
+                  <div class="wa-status-notch"><span class="wa-status-sensor"></span><span class="wa-status-cam"></span></div>
+                  <div class="wa-status-icons"><span>4G</span><span>61%</span></div>
+                </div>
+                <!-- Header -->
+                <div class="wa-header wa-header--compact">
+                  <div class="wa-header-left">
+                    <span class="wa-back-btn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></span>
+                    <div class="wa-header-avatar" aria-hidden="true"><span>Y</span></div>
+                    <div class="wa-header-info">
+                      <div class="wa-header-name">
+                        <span>Yauwa Kiosk</span>
+                        <span class="wa-verified-tick" title="Verified business"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" fill="#34B7F1"/><path d="M4.5 8L7 10.5L11.5 5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="wa-header-lang-pill">Yoruba</span>
+                      </div>
+                      <span class="wa-header-status">online</span>
+                    </div>
+                  </div>
+                  <div class="wa-header-actions">
+                    <button type="button" class="wa-compact-replay-btn" id="wa-replay-yoruba" aria-label="Replay Yoruba conversation" title="Replay"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+                  </div>
+                </div>
+                <!-- Chat -->
+                <div class="wa-chat wa-chat--compact" id="wa-chat-yoruba" role="log" aria-live="polite" aria-label="Yoruba end-of-day book conversation"></div>
+                <!-- Input Bar -->
+                <div class="wa-input-bar wa-input-bar--compact">
+                  <div class="wa-field wa-field--compact">
+                    <span class="wa-field-label">Hold to Speak Sale</span>
+                    <div class="wa-field-icons" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></div>
+                  </div>
+                  <button type="button" class="wa-mic-btn wa-mic-btn--compact" aria-label="Hold to speak sale"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+                </div>
+                <div class="wa-home-bar wa-home-bar--compact" aria-hidden="true"></div>
               </div>
             </div>
-          </div>
-
-          <!-- 4. PHONE CENTRE Placeholder (Front, Dominant) -->
-          <div class="phone phone--center pos-center is-active" aria-hidden="false"
-            aria-label="Blank phone placeholder 4">
-            <div class="phone-screen">
-              <div>
-                <div class="phone-notch"><span class="phone-sensor"></span><span class="phone-camera"></span></div>
-              </div>
-              <div>
-                <div class="phone-home-bar"></div>
-              </div>
-            </div>
+            <p class="lang-phone-caption">Close the day with a balanced book</p>
+            <button type="button" class="lang-phone-replay" id="wa-replay-yoruba-ext" aria-label="Replay Yoruba conversation">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              Replay
+            </button>
           </div>
 
         </div>
@@ -5132,7 +5251,7 @@
       const chatEl = typeof chatContainer === 'string' ? document.querySelector(chatContainer) : chatContainer;
       const replayEl = typeof replayBtn === 'string' ? document.querySelector(replayBtn) : replayBtn;
 
-      if (!secEl || !chatEl) return null;
+      if (!chatEl) return null;
 
       let activeAudio = null;
       let isRunning = false;
@@ -5450,7 +5569,7 @@
       }
 
       // IntersectionObserver: trigger only when section enters viewport, pause when scrolled away
-      if ('IntersectionObserver' in window) {
+      if (secEl && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -5463,7 +5582,7 @@
           threshold: 0.15
         });
         observer.observe(secEl);
-      } else {
+      } else if (secEl) {
         startOrResume();
       }
 
@@ -5642,69 +5761,103 @@
       }
     ];
 
-    // ── Spoken Sale Conversation Data (Compact Phone in #sec-multiplayer) ─
-    const CONVERSATION_SPOKEN_SALE = [
+    // ── Language Grid Phone Conversations (#sec-multiplayer) ─────────────
+
+    // Phone 1: Hausa – Log a sale by voice
+    const CONVERSATION_HAUSA = [
+      { type: 'chip', text: 'Today' },
       {
-        type: 'chip',
-        text: 'Today'
-      },
-      // 1. 7:45 AM, Hausa
-      {
-        sender: 'owner',
-        type: 'voice',
-        language: 'Hausa',
-        duration: '0:06',
-        durationSec: 6,
-        time: '7:45 AM',
+        sender: 'owner', type: 'voice', language: 'Hausa',
+        duration: '0:06', durationSec: 6, time: '7:45 AM',
         transcript: 'Yau na samu burodi goma sha biyar da madarar Peak goma sha biyu.',
         waveform: [8, 14, 18, 12, 22, 16, 10, 18, 20, 14, 10, 16, 22, 18, 12, 16, 20, 14, 8, 10]
       },
       {
-        sender: 'yauwa',
-        type: 'voice',
-        language: 'Hausa',
-        duration: '0:05',
-        durationSec: 5,
-        time: '7:45 AM',
+        sender: 'yauwa', type: 'voice', language: 'Hausa',
+        duration: '0:05', durationSec: 5, time: '7:45 AM',
         transcript: 'Na rubuta kayanka: burodi goma sha biyar da madarar Peak goma sha biyu. Ina kwana, Mallam Idris!',
         waveform: [6, 10, 16, 20, 14, 8, 18, 22, 16, 12, 20, 16, 10, 14, 18, 20, 12, 8, 14, 8]
       },
+      { sender: 'yauwa', type: 'card', time: '7:45 AM', text: 'Stock set: Sliced Bread 15, Peak Milk 12' },
       {
-        sender: 'yauwa',
-        type: 'card',
-        time: '7:45 AM',
-        text: '📦 Stock set · Sliced Bread 15 · Peak Milk 12'
-      },
-      // 2. 9:20 AM, Hausa
-      {
-        sender: 'owner',
-        type: 'voice',
-        language: 'Hausa',
-        duration: '0:04',
-        durationSec: 4,
-        time: '9:20 AM',
+        sender: 'owner', type: 'voice', language: 'Hausa',
+        duration: '0:04', durationSec: 4, time: '9:20 AM',
         transcript: 'Na sayar da burodi biyu da madarar Peak ɗaya, naira dubu huɗu da ɗari uku, kuɗin hannu.',
         waveform: [8, 16, 22, 14, 18, 10, 14, 20, 16, 12, 18, 22, 14, 8, 12, 18, 14, 10, 6, 8]
       },
       {
-        sender: 'yauwa',
-        type: 'voice',
-        language: 'Hausa',
-        duration: '0:05',
-        durationSec: 5,
-        time: '9:20 AM',
+        sender: 'yauwa', type: 'voice', language: 'Hausa',
+        duration: '0:05', durationSec: 5, time: '9:20 AM',
         transcript: 'Na rubuta: naira dubu huɗu da ɗari uku, kuɗin hannu. Burodi ya rage goma sha uku, madarar Peak ta rage goma sha ɗaya.',
         waveform: [6, 12, 18, 22, 14, 10, 16, 20, 12, 18, 22, 16, 10, 14, 20, 16, 12, 8, 10, 6]
       },
-      {
-        sender: 'yauwa',
-        type: 'card',
-        time: '9:20 AM',
-        text: '✅ Logged ₦4,300 · Cash · Bread 13 · Peak Milk 11'
-      }
+      { sender: 'yauwa', type: 'card', time: '9:20 AM', text: 'Logged: ₦4,300, Cash. Bread 13, Peak Milk 11' }
     ];
 
-    // Mount WhatsApp Simulation Instance 1: "The WhatsApp you already use" (#sec-ios)
+    // Phone 2: Pidgin – Get a warning before stock runs out
+    const CONVERSATION_PIDGIN = [
+      { type: 'chip', text: 'Today' },
+      {
+        sender: 'owner', type: 'voice', language: 'Pidgin',
+        duration: '0:04', durationSec: 4, time: '1:30 PM',
+        transcript: 'Ada don send fourteen thousand five hundred transfer for the milk carton.',
+        waveform: [8, 14, 22, 18, 12, 16, 20, 14, 10, 18, 22, 14, 8, 12, 16, 20, 12, 8, 6, 8]
+      },
+      {
+        sender: 'yauwa', type: 'voice', language: 'Pidgin',
+        duration: '0:04', durationSec: 4, time: '1:30 PM',
+        transcript: 'I don log am: fourteen thousand five hundred naira, bank transfer.',
+        waveform: [6, 12, 16, 22, 18, 10, 14, 20, 16, 12, 18, 22, 14, 8, 10, 16, 12, 8, 6, 6]
+      },
+      { sender: 'yauwa', type: 'card', time: '1:30 PM', text: 'Logged: ₦14,500, Bank transfer' },
+      {
+        sender: 'yauwa', type: 'voice', language: 'Pidgin',
+        duration: '0:04', durationSec: 4, time: '4:10 PM',
+        transcript: 'Mallam Idris, bread don dey finish o! Three loaf remain for kiosk.',
+        waveform: [8, 16, 20, 14, 18, 22, 12, 16, 20, 14, 10, 18, 22, 16, 12, 14, 18, 10, 6, 6]
+      },
+      { sender: 'owner', type: 'quick_reply', time: '4:10 PM', text: 'Add to Restock List' },
+      {
+        sender: 'yauwa', type: 'voice', language: 'Pidgin',
+        duration: '0:08', durationSec: 8, time: '4:10 PM',
+        transcript: 'I don add am to your market list. Bread fifteen, Cabin biscuits two carton, pure water ten bags. Everything na forty-six thousand, five hundred naira.',
+        waveform: [6, 10, 16, 22, 14, 18, 20, 12, 16, 22, 18, 14, 20, 16, 10, 14, 22, 18, 12, 8]
+      },
+      { sender: 'yauwa', type: 'card', time: '4:10 PM', text: 'Market Restock list: Sliced Bread, 15 loaves, ₦24,000. Cabin Biscuits, 2 cartons, ₦18,000. Pure Water, 10 bags, ₦4,500. Estimated total: ₦46,500' }
+    ];
+
+    // Phone 3: Yoruba – Close the day with a balanced book
+    const CONVERSATION_YORUBA = [
+      { type: 'chip', text: 'Today' },
+      {
+        sender: 'owner', type: 'voice', language: 'Yoruba',
+        duration: '0:05', durationSec: 5, time: '11:05 AM',
+        transcript: 'Baba Seun gba búrẹ́dì àti Indomie, ó ní òun á san lọ́la, ẹgbẹ̀rún mẹ́ta àti ààbọ̀.',
+        waveform: [10, 16, 20, 12, 18, 22, 14, 8, 16, 22, 18, 12, 20, 16, 10, 14, 18, 12, 8, 6]
+      },
+      {
+        sender: 'yauwa', type: 'voice', language: 'Yoruba',
+        duration: '0:06', durationSec: 6, time: '11:05 AM',
+        transcript: 'Mo ti kọ ọ́ sílẹ̀: Baba Seun jẹ ọ́ ní ẹgbẹ̀rún mẹ́ta àti ààbọ̀ náírà. Màá rán ọ létí lọ́la.',
+        waveform: [8, 12, 18, 14, 22, 16, 10, 20, 16, 12, 18, 22, 14, 8, 16, 20, 14, 10, 6, 8]
+      },
+      { sender: 'yauwa', type: 'card', time: '11:05 AM', text: 'Debt noted: Baba Seun, ₦3,500' },
+      {
+        sender: 'owner', type: 'voice', language: 'English',
+        duration: '0:03', durationSec: 3, time: '8:00 PM',
+        transcript: 'Yauwa, how was the market today?',
+        waveform: [8, 14, 20, 16, 22, 18, 12, 16, 22, 14, 10, 16, 20, 14, 8, 12, 18, 12, 8, 6]
+      },
+      {
+        sender: 'yauwa', type: 'voice', language: 'English',
+        duration: '0:12', durationSec: 12, time: '8:00 PM',
+        transcript: 'Good evening, Mallam Idris. Today you sold forty-two thousand five hundred naira. Twenty-eight thousand in cash and fourteen thousand five hundred by transfer. Baba Seun owes you three thousand five hundred. Your book is balanced.',
+        waveform: [6, 12, 18, 22, 16, 10, 14, 20, 16, 12, 18, 22, 14, 20, 16, 10, 14, 22, 18, 12]
+      },
+      { sender: 'yauwa', type: 'card', time: '8:00 PM', text: "Today's book: Total spoken sales ₦42,500. Cash collected ₦28,000. Bank transfer ₦14,500. Owed to you ₦3,500 (Baba Seun). Book balanced." }
+    ];
+
+    // Mount Instance 1: "The WhatsApp you already use" (#sec-ios)
     createWhatsAppChat({
       section: document.getElementById('sec-ios'),
       chatContainer: document.getElementById('wa-chat-body'),
@@ -5713,14 +5866,92 @@
       isCompact: false
     });
 
-    // Mount WhatsApp Simulation Instance 2: "Spoken Sale" (#sec-multiplayer)
-    createWhatsAppChat({
-      section: document.getElementById('sec-multiplayer'),
-      chatContainer: document.getElementById('wa-chat-spoken-sale'),
-      replayBtn: document.getElementById('wa-replay-spoken-sale'),
-      conversation: CONVERSATION_SPOKEN_SALE,
-      isCompact: true
-    });
+    // Mount Instances 2-4: Three language phones in #sec-multiplayer, staggered 600ms apart
+    (function mountLangPhones() {
+      const secEl = document.getElementById('sec-multiplayer');
+      if (!secEl) return;
+
+      const phones = [
+        {
+          chatId: 'wa-chat-hausa',
+          replayInId: 'wa-replay-hausa',
+          replayExtId: 'wa-replay-hausa-ext',
+          conversation: CONVERSATION_HAUSA,
+          delay: 0
+        },
+        {
+          chatId: 'wa-chat-pidgin',
+          replayInId: 'wa-replay-pidgin',
+          replayExtId: 'wa-replay-pidgin-ext',
+          conversation: CONVERSATION_PIDGIN,
+          delay: 600
+        },
+        {
+          chatId: 'wa-chat-yoruba',
+          replayInId: 'wa-replay-yoruba',
+          replayExtId: 'wa-replay-yoruba-ext',
+          conversation: CONVERSATION_YORUBA,
+          delay: 1200
+        }
+      ];
+
+      const instances = [];
+
+      phones.forEach(function(cfg) {
+        const chatEl = document.getElementById(cfg.chatId);
+        const replayInEl = document.getElementById(cfg.replayInId);
+        const replayExtEl = document.getElementById(cfg.replayExtId);
+        if (!chatEl) return;
+
+        // Create instance with its own section wrapper (a dummy div that shares the section observer)
+        const inst = createWhatsAppChat({
+          section: null,       // observer attached manually below
+          chatContainer: chatEl,
+          replayBtn: replayInEl,
+          conversation: cfg.conversation,
+          isCompact: true
+        });
+
+        // Wire external replay button too
+        if (replayExtEl && inst) {
+          replayExtEl.addEventListener('click', function(e) {
+            e.stopPropagation();
+            inst.replay();
+          });
+        }
+
+        instances.push({ inst, delay: cfg.delay, started: false });
+      });
+
+      // Single IntersectionObserver on the section — starts each phone after its stagger delay
+      if ('IntersectionObserver' in window) {
+        let observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              instances.forEach(function(item) {
+                if (!item.started && item.inst) {
+                  item.started = true;
+                  setTimeout(function() { item.inst.startOrResume(); }, item.delay);
+                }
+              });
+            } else {
+              instances.forEach(function(item) {
+                if (item.inst) item.inst.pause();
+                item.started = false;
+              });
+            }
+          });
+        }, { threshold: 0.15 });
+        observer.observe(secEl);
+      } else {
+        // No IO support — start all immediately
+        instances.forEach(function(item) {
+          if (item.inst) {
+            setTimeout(function() { item.inst.startOrResume(); }, item.delay);
+          }
+        });
+      }
+    })();
   </script>
 
   <!-- ── Bottom Viewport Soft Fade (Dissolves fold while scrolling) ── -->
